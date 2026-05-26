@@ -24,8 +24,16 @@ public class Sphere extends RadialGeometry {
       _center = center;
    }
 
+//   @Override
+//   public Vector getNormal(Point point) {
+//      return null; // Temporary stub for Stage 1
+//   }
    @Override
    public Vector getNormal(Point point) {
-      return null; // Temporary stub for Stage 1
+       // וקטור מהמרכז של הכדור אל הנקודה שעל פני המעטפת
+       Vector normal = point.subtract(_center); 
+       
+       // החזרת הווקטור כשהוא מנורמל (באורך 1)
+       return normal.normalize(); 
    }
 }

@@ -28,6 +28,8 @@ public class Plane extends Geometry {
    public Plane(Point p1, Point p2, Point p3) {
       _point = p1;
       
+      // The vector subtraction or cross product will automatically throw IllegalArgumentException
+      // if points are identical or collinear (since it creates a zero vector).
       Vector v1 = p2.subtract(p1);
       Vector v2 = p3.subtract(p1);
       
@@ -43,6 +45,14 @@ public class Plane extends Geometry {
    public Plane(Point point, Vector normal) {
       _point = point;
       _normal = normal.normalize();
+   }
+
+   /**
+    * Gets the reference point of the plane (Q0).
+    * @return reference point
+    */
+   public Point getQ0() {
+      return _point; // תוקן מ-_q0 ל-_point כדי להתאים למשתנה שלכם!
    }
 
    @Override
