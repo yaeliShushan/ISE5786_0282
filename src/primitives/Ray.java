@@ -57,4 +57,16 @@ public final class Ray {
    public Vector direction() {
       return _direction;
    }
+   /**
+    * Calculates a point on the ray at a given distance t from the origin.
+    * Point P = P0 + t * V
+    * * @param t parametric distance from the origin (must be non-zero)
+    * @return the calculated Point on the ray
+    */
+   public Point getPoint(double t) {
+      if (Util.isZero(t)) {
+         return _origin;
+      }
+      return _origin.add(_direction.scale(t));
+   }
 }

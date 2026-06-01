@@ -8,7 +8,7 @@ import primitives.Vector;
  * Defines common operations for geometric entities, such as retrieving normals.
  * @author Yaeli Maayani
  */
-public abstract class Geometry {
+public abstract class Geometry implements Intersectable {
 
    /**
     * Calculates the unit vector normal to the surface of the geometry at a given point.
